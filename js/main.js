@@ -806,10 +806,12 @@
           .to(planeIcon, { x: 0, y: 0, opacity: 1, duration: 0.5, ease: "back.out(2)" });
       }
       var url = CFG.business.whatsappUrl + "?text=" + encodeURIComponent(buildMessage());
-      var opened = window.open(url, "_blank", "noopener");
-      status.innerHTML = opened
-        ? "WhatsApp terbuka di tab baru. Jika tidak, <a href='" + url + "' target='_blank' rel='noopener'>klik tautan ini</a>. Konfirmasi ketersediaan dilakukan oleh pengelola."
-        : "Popup diblokir. <a href='" + url + "' target='_blank' rel='noopener'>Klik di sini untuk membuka WhatsApp</a>. Konfirmasi ketersediaan dilakukan oleh pengelola.";
+      window.open(url, "_blank", "noopener");
+      status.textContent = "";
+      status.append("Jika WhatsApp tidak terbuka, ");
+      var waLink = document.createElement("a");
+      waLink.href = url; waLink.target = "_blank"; waLink.rel = "noopener"; waLink.textContent = "klik di sini";
+      status.append(waLink, ". Konfirmasi ketersediaan dilakukan oleh pengelola.");
       if (animate) gsap.fromTo(status, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4 });
     });
   }

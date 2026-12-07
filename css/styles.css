@@ -3,11 +3,8 @@
    ========================================================================== */
 
 /* --- Font lokal (self-hosted, GitHub Pages friendly) ---------------------- */
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url('../assets/fonts/cormorant-garamond-italic-400.woff2') format('woff2');}
-@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url('../assets/fonts/cormorant-garamond-italic-500.woff2') format('woff2');}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/cormorant-garamond-normal-400.woff2') format('woff2');}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url('../assets/fonts/cormorant-garamond-normal-500.woff2') format('woff2');}
-@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:600;font-display:swap;src:url('../assets/fonts/cormorant-garamond-normal-600.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400 500;font-display:swap;src:url('../assets/fonts/cormorant-garamond-italic-400.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400 600;font-display:swap;src:url('../assets/fonts/cormorant-garamond-normal-400.woff2') format('woff2');}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url('../assets/fonts/manrope-normal-400-800.woff2') format('woff2');}
 
 /* --- Design tokens -------------------------------------------------------- */
@@ -24,7 +21,7 @@
   --charcoal:#26221c;
   --ink:#3a352d;
   --muted:#7a7266;
-  --muted-2:#9b9385;
+  --muted-2:#736b5f;
   --glass:rgba(255,255,255,.62);
   --glass-strong:rgba(255,255,255,.82);
   --glass-border:rgba(255,255,255,.75);
@@ -160,8 +157,8 @@ p{margin:0;}
 .nav-actions{display:flex;align-items:center;gap:10px;}
 .nav-toggle{position:relative;overflow:hidden;display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:var(--glass);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
 .nav-toggle-line{width:18px;height:1.8px;background:var(--charcoal);border-radius:2px;transition:transform .35s var(--ease),opacity .3s;}
-.nav-toggle[aria-expanded="true"] .nav-toggle-line:first-child{transform:translateY(3.9px) rotate(45deg);}
-.nav-toggle[aria-expanded="true"] .nav-toggle-line:last-child{transform:translateY(-3.9px) rotate(-45deg);}
+.nav-toggle[aria-expanded="true"] .nav-toggle-line:nth-child(1){transform:translateY(3.9px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] .nav-toggle-line:nth-child(2){transform:translateY(-3.9px) rotate(-45deg);}
 
 /* --- Mobile menu ---------------------------------------------------------- */
 .mobile-menu{
@@ -435,7 +432,8 @@ p{margin:0;}
   .booking-form{padding:28px 22px;}
   .booking-summary{padding:28px 24px;}
   .location-info{padding:28px 24px;}
-  .location-actions .btn{flex:1;justify-content:center;}
+  .location-actions{flex-direction:column;flex-wrap:nowrap;}
+  .location-actions .btn{flex:none;width:100%;justify-content:center;}
   .footer-grid{grid-template-columns:1fr;}
   .footer-bottom{flex-direction:column;align-items:flex-start;}
   .lightbox-prev{left:12px;}
@@ -538,4 +536,10 @@ p{margin:0;}
 @media (prefers-reduced-motion:reduce){
   .curtain{display:none;}
   .media::after,.location-map::after{animation:none;}
+}
+
+/* --- Perbaikan aksesibilitas & mobile ------------------------------------- */
+.eyebrow,.req,.mobile-num,.booking-summary-label{color:#8a6a33;}
+@media (max-width:860px){
+  .form-field input,.form-field select,.form-field textarea{font-size:16px;}
 }
